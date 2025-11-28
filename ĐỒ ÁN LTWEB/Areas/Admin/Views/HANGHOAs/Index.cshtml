@@ -1,0 +1,95 @@
+﻿@model IEnumerable<ĐỒ_ÁN_LTWEB.Models.HANGHOA>
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <h1 class="h3 mb-0 text-gray-800">📦 Quản lý Sản phẩm</h1>
+        <a href="@Url.Action("Create")" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle-fill"></i> Thêm sản phẩm mới
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Danh sách hàng hóa</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" id="dataTable" width="100%" cellspacing="0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center" width="5%">#</th>
+                            <th width="10%">Hình ảnh</th>
+                            <th width="20%">Tên sản phẩm</th>
+                            <th width="10%">Loại</th>
+                            <th width="10%">NSX</th>
+                            <th width="5%">ĐVT</th>
+                            <th width="10%">Tồn kho</th>
+                            <th width="10%">Giá bán</th>
+                            <th width="10%">Trạng thái</th>
+                            <th class="text-center" width="10%">Tác vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center align-middle">@item.MAHG</td>
+                                <td class="text-center align-middle">
+                                    <img src="@Url.Content("~/Content/Images/" + item.HINHANH)"
+                                         style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd;"
+                                         alt="@item.TENHG" />
+                                </td>
+                                <td class="align-middle fw-bold">@item.TENHG</td>
+                                <td class="align-middle">@item.LOAIHANG.TENLOAI</td>
+                                <td class="align-middle">@item.NHASANXUAT.TENNSX</td>
+                                <td class="align-middle">@item.DVT</td>
+                                <td class="align-middle">@item.SOLUONGTON</td>
+                                <td class="align-middle text-danger fw-bold">
+                                    @string.Format("{0:0,0}", item.GIABAN) ₫
+                                </td>
+
+                                @* --- CỘT TRẠNG THÁI MỚI --- *@
+                                <td class="align-middle text-center">
+                                    @if (item.TrangThai == false)
+                                    {
+                                        <span class="badge bg-secondary">Tạm ngưng</span>
+                                    }
+                                    else
+                                    {
+                                        if (item.SOLUONGTON > 0)
+                                        {
+                                            <span class="badge bg-success">Đang bán</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Hết hàng</span>
+                                        }
+                                    }
+                                </td>
+
+                                <td class="text-center align-middle">
+                                    <div class="btn-group">
+                                        <a href="@Url.Action("Edit", new { id = item.MAHG })" class="btn btn-sm btn-primary" title="Sửa">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a href="@Url.Action("Details", new { id = item.MAHG })" class="btn btn-sm btn-info text-white" title="Chi tiết">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("Delete", new { id = item.MAHG })" class="btn btn-sm btn-danger" title="Xóa">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,154 @@
+﻿@model ĐỒ_ÁN_LTWEB.ViewModels.DashboardViewModel
+
+@{
+    ViewBag.Title = "Dashboard - Tổng quan";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Tổng quan hệ thống</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2 border-0 border-start border-4 border-primary">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Tổng Doanh thu
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @string.Format("{0:0,0}", Model.TongDoanhThu) VNĐ
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-currency-dollar text-gray-300 display-6 text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2 border-0 border-start border-4 border-success">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Tổng Đơn hàng
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.SoLuongDonHang</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-cart-check text-gray-300 display-6 text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2 border-0 border-start border-4 border-info">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Khách hàng
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.SoLuongKhachHang</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-people text-gray-300 display-6 text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2 border-0 border-start border-4 border-warning">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Sản phẩm
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.SoLuongSanPham</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-box-seam text-gray-300 display-6 text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card shadow mb-4 h-100">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">📦 5 Đơn hàng mới nhất</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Mã ĐH</th>
+                                    <th>Ngày đặt</th>
+                                    <th>Người nhận</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.DonHangMoiNhat != null && Model.DonHangMoiNhat.Any())
+                                {
+                                    foreach (var item in Model.DonHangMoiNhat)
+                                    {
+                                        <tr>
+                                            <td><span class="fw-bold">#@item.MaDDH</span></td>
+                                            <td>@string.Format("{0:dd/MM/yyyy HH:mm}", item.NgayDat)</td>
+                                            <td>
+                                                @if (item.TenNguoiNhan != null)
+                                                {@item.TenNguoiNhan }
+                                            else
+                                            { <span class="text-muted">Khách vãng lai</span>}
+                                            </td>
+                                            <td class="text-danger fw-bold">
+                                                @string.Format("{0:0,0}", item.TongTien) ₫
+                                            </td>
+                                            <td>
+                                                @if (item.TrangThaiDonHang == "Hoàn thành" || item.TrangThaiDonHang == "Đã giao")
+                                                {
+                                                    <span class="badge bg-success">@item.TrangThaiDonHang</span>
+                                                }
+                                                else if (item.TrangThaiDonHang == "Hủy")
+                                                {
+                                                    <span class="badge bg-danger">@item.TrangThaiDonHang</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning text-dark">@item.TrangThaiDonHang</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted py-3">Chưa có đơn hàng nào.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ĐỒ ÁN LTWEB", "ĐỒ ÁN LTWEB.csproj", "{6CE9C8A1-10F2-4826-9DEA-EE6FAE5FA5F1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6CE9C8A1-10F2-4826-9DEA-EE6FAE5FA5F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CE9C8A1-10F2-4826-9DEA-EE6FAE5FA5F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CE9C8A1-10F2-4826-9DEA-EE6FAE5FA5F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CE9C8A1-10F2-4826-9DEA-EE6FAE5FA5F1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3E76F6A9-3744-4093-86BA-B32B4D313710}
+	EndGlobalSection
+EndGlobal

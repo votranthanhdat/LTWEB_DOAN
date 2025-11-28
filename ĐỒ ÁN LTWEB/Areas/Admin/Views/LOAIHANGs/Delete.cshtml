@@ -1,0 +1,38 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.LOAIHANG
+
+@{
+    ViewBag.Title = "Xóa Loại hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; /* Quan trọng: Dòng này giúp hiện Menu Admin */
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow border-danger" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-header bg-danger text-white">
+            <h5 class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> XÁC NHẬN XÓA</h5>
+        </div>
+        <div class="card-body text-center">
+
+            <h4 class="text-danger mb-3">Bạn có chắc chắn muốn xóa loại hàng này?</h4>
+            <p class="text-muted">Hành động này không thể hoàn tác nếu dữ liệu đã bị xóa khỏi hệ thống.</p>
+
+            <div class="alert alert-light border p-3 d-inline-block text-start" style="min-width: 300px;">
+                <p class="mb-1"><strong>Mã loại:</strong> @Model.MALOAI</p>
+                <p class="mb-0"><strong>Tên loại:</strong> <span class="text-danger fw-bold">@Model.TENLOAI</span></p>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-center gap-2">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger btn-lg px-4">
+                        <i class="bi bi-trash"></i> Xóa ngay
+                    </button>
+                }
+
+                <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg px-4">
+                    <i class="bi bi-x-circle"></i> Hủy bỏ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

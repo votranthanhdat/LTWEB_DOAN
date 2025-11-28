@@ -1,0 +1,42 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.BANNER
+
+@{ ViewBag.Title = "Thêm Banner mới"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<div class="card shadow mb-4" style="max-width: 600px; margin: 0 auto;">
+    <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">THÊM BANNER QUẢNG CÁO</h6></div>
+    <div class="card-body">
+        @using (Html.BeginForm("Create", "BANNERs", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Tên Banner</label>
+                    @Html.EditorFor(model => model.TenBanner, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Chọn hình ảnh</label>
+                    <input type="file" name="fileAnh" class="form-control" required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Thứ tự hiển thị</label>
+                    @Html.EditorFor(model => model.ThuTu, new { htmlAttributes = new { @class = "form-control", @type = "number", @min = "1" } })
+                </div>
+
+                <div class="form-group mb-3 form-check">
+                    <label class="form-check-label">
+                        @Html.CheckBox("HienThi", true, new { @class = "form-check-input" }) Hiển thị ngay
+                    </label>
+                </div>
+
+                <div class="text-end">
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+                    <input type="submit" value="Lưu Banner" class="btn btn-primary" />
+                </div>
+            </div>
+        }
+    </div>
+</div>

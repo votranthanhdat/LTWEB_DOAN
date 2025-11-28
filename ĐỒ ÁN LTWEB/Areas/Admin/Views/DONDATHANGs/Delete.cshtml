@@ -1,0 +1,26 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.DONDATHANG
+@{ ViewBag.Title = "Xóa Đơn hàng"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<div class="container-fluid mt-4">
+    <div class="card shadow border-danger" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-header bg-danger text-white">
+            <h5 class="m-0">XÁC NHẬN XÓA ĐƠN HÀNG</h5>
+        </div>
+        <div class="card-body text-center">
+            <h4 class="text-danger">Bạn có chắc muốn xóa đơn hàng này?</h4>
+            <div class="alert alert-light border p-3 d-inline-block text-start mt-3">
+                <p><strong>Mã ĐH:</strong> #@Model.MaDDH</p>
+                <p><strong>Khách hàng:</strong> @(Model.KHACHHANG != null ? Model.KHACHHANG.HOTENKH : Model.TenNguoiNhan)</p>
+                <p><strong>Tổng tiền:</strong> @string.Format("{0:N0}", Model.TongTien) đ</p>
+            </div>
+            <div class="mt-4">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Xóa ngay</button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy bỏ</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

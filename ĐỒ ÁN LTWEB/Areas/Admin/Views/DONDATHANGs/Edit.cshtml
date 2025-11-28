@@ -1,0 +1,60 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.DONDATHANG
+
+@{
+    ViewBag.Title = "Cập nhật đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h3>Cập nhật trạng thái đơn hàng #@Model.MaDDH</h3>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.MaDDH)
+        @Html.HiddenFor(model => model.MaKH)
+        @Html.HiddenFor(model => model.NgayDat)
+        @Html.HiddenFor(model => model.TongTien)
+
+        <div class="form-group row mb-3">
+            <label class="col-md-2 col-form-label">Người nhận</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TenNguoiNhan, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+
+        <div class="form-group row mb-3">
+            <label class="col-md-2 col-form-label">Địa chỉ</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.DiaChiGiao, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group row mb-3">
+            <label class="col-md-2 col-form-label font-weight-bold">Trạng thái đơn hàng</label>
+            <div class="col-md-10">
+                <select class="form-control" id="TrangThaiDonHang" name="TrangThaiDonHang">
+                    <option value="Chờ xử lý" @(Model.TrangThaiDonHang == "Chờ xử lý" ? "selected" : "")>Chờ xử lý</option>
+                    <option value="Đang giao" @(Model.TrangThaiDonHang == "Đang giao" ? "selected" : "")>Đang giao</option>
+                    <option value="Hoàn thành" @(Model.TrangThaiDonHang == "Hoàn thành" ? "selected" : "")>Hoàn thành</option>
+                    <option value="Hủy" @(Model.TrangThaiDonHang == "Hủy" ? "selected" : "")>Hủy</option>
+                </select>
+                @Html.ValidationMessageFor(model => model.TrangThaiDonHang, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <input type="hidden" name="SDT_GiaoHang" value="@Model.SDT_GiaoHang" />
+        <input type="hidden" name="EmailLienHe" value="@Model.EmailLienHe" />
+        <input type="hidden" name="HinhThucTT" value="@Model.HinhThucTT" />
+
+        <div class="form-group row">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu thay đổi" class="btn btn-primary" />
+                @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-light border" })
+            </div>
+        </div>
+    </div>
+}

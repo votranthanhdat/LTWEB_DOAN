@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - MY SHOP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/HomePage.css?v=2")" rel="stylesheet" type="text/css" />
+
+    <style>
+        :root {
+            --primary-color: #d7202c;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .header-top {
+            background: #333;
+            color: #fff;
+            padding: 5px 0;
+            font-size: 12px;
+        }
+
+            .header-top a {
+                color: #fff;
+                text-decoration: none;
+                margin-right: 15px;
+            }
+
+        .header-main {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+            text-transform: uppercase;
+            margin-right: 20px;
+        }
+
+        .nav-home-link {
+            font-weight: 700;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            border-left: 1px solid #ccc;
+            padding-left: 15px;
+            height: 20px;
+            line-height: 20px;
+            display: inline-block;
+        }
+
+            .nav-home-link:hover {
+                color: var(--primary-color);
+            }
+
+        .header-search {
+            display: flex;
+            position: relative;
+        }
+
+            .header-search .form-control {
+                border-radius: 4px 0 0 4px;
+                border: 1px solid #ddd;
+                border-right: none;
+                height: 40px;
+            }
+
+            .header-search .btn-search {
+                background: var(--primary-color);
+                color: #fff;
+                border: none;
+                border-radius: 0 4px 4px 0;
+                padding: 0 20px;
+                height: 40px;
+            }
+
+        .header-icon-item {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 13px;
+            line-height: 1.2;
+        }
+
+            .header-icon-item i {
+                font-size: 24px;
+                color: var(--primary-color);
+                margin-right: 8px;
+            }
+
+        footer {
+            background-color: #fff;
+            padding-top: 60px;
+            border-top: 1px solid #e5e5e5;
+            font-size: 14px;
+            color: #555;
+            margin-top: 40px;
+        }
+
+        .footer-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .footer-links li {
+                margin-bottom: 12px;
+            }
+
+            .footer-links a {
+                color: #666;
+                text-decoration: none;
+                transition: 0.3s;
+            }
+
+                .footer-links a:hover {
+                    color: var(--primary-color);
+                    padding-left: 5px;
+                }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border: 1px solid #ddd;
+            color: #555;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: 0.3s;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+            .social-icons a:hover {
+                background: var(--primary-color);
+                color: #fff;
+                border-color: var(--primary-color);
+            }
+
+        .payment-methods img {
+            height: 25px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+            margin-right: 8px;
+        }
+
+        .copyright-bar {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <header class="header-top">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="header-top-left">
+                    <a href="#"><i class="bi bi-geo-alt-fill"></i> Hệ thống showroom</a>
+                    <a href="#"><i class="bi bi-telephone-fill"></i> Tổng đài: 1800 1234</a>
+                </div>
+                <div class="header-top-right">
+                    <a href="#">Tin công nghệ</a>
+                    <a href="#">Tuyển dụng</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <header class="header-main">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-3 col-md-4 col-12 d-flex align-items-center">
+                    <a href="@Url.Action("Index", "Home")" class="logo">MY SHOP</a>
+                    <a href="@Url.Action("Index", "Home")" class="nav-home-link">TRANG CHỦ</a>
+                </div>
+
+                <div class="col-lg-5 col-md-5 col-12 order-lg-2 order-3">
+                    @using (Html.BeginForm("Search", "Product", FormMethod.Get, new { @class = "header-search" }))
+                    {
+                        <input type="text" id="searchInput" name="query" class="form-control" placeholder="Bạn tìm gì...">
+                        <button type="submit" class="btn-search"><i class="bi bi-search"></i></button>
+                    }
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-12 order-lg-3 order-2">
+                    <div class="d-flex justify-content-end align-items-center gap-4">
+                        <a href="@Url.Action("Index", "OrderLookup")" class="header-icon-item d-none d-lg-flex">
+                            <i class="bi bi-truck"></i><span>Tra cứu<br>đơn hàng</span>
+                        </a>
+
+                        @if (Session["TenKH"] != null)
+                        {
+                            <div class="header-icon-item dropdown" style="cursor: pointer;">
+                                <div data-bs-toggle="dropdown" aria-expanded="false" class="d-flex align-items-center">
+                                    <i class="bi bi-person-check-fill"></i>
+                                    <span>
+                                        Chào, @Session["TenKH"] <br>
+                                        <small style="font-size:10px; color:#888;">Tài khoản</small>
+                                    </span>
+                                </div>
+                                <ul class="dropdown-menu">
+                                    @if (Session["IsAdmin"] != null && int.Parse(Session["IsAdmin"].ToString()) == 1)
+                                    {
+                                        <li>
+                                            <a class="dropdown-item text-danger fw-bold" href="@Url.Action("Index", "Dashboard", new { area = "Admin" })">
+                                                <i class="bi bi-speedometer2"></i> TRANG QUẢN TRỊ
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                    }
+                                    <li><a class="dropdown-item" href="@Url.Action("OrderHistory", "Account")"><i class="bi bi-clock-history"></i> Lịch sử đơn hàng</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Login", "Account")" class="header-icon-item">
+                                <i class="bi bi-person"></i><span>Đăng nhập<br>Đăng ký</span>
+                            </a>
+                        }
+
+                        <div id="cart-icon-wrapper" class="header-icon-item">
+                            @{ Html.RenderAction("CartSummary", "Cart", new { area = "" }); }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Về MY SHOP</h5>
+                    <p class="small text-muted mb-3">
+                        Hệ thống bán lẻ linh kiện máy tính và đồ công nghệ uy tín hàng đầu. Cam kết sản phẩm chính hãng 100%.
+                    </p>
+                    <ul class="list-unstyled contact-info">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill"></i> 140 Lê Trọng Tấn, Tân Phú, TP.HCM</li>
+                        <li class="mb-2"><i class="bi bi-envelope-fill"></i> cskh@myshop.vn</li>
+                        <li class="mb-2"><i class="bi bi-telephone-fill"></i> 1800 1234 (Miễn phí)</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Chính sách chung</h5>
+                    <ul class="footer-links">
+                        <li><a href="@Url.Action("BaoHanh", "Info")">Chính sách bảo hành</a></li>
+                        <li><a href="@Url.Action("DoiTra", "Info")">Chính sách đổi trả</a></li>
+                        <li><a href="@Url.Action("BaoMat", "Info")">Chính sách bảo mật</a></li>
+                        <li><a href="@Url.Action("VanChuyen", "Info")">Chính sách vận chuyển</a></li>
+                        <li><a href="@Url.Action("ThanhToan", "Info")">Hướng dẫn thanh toán</a></li>
+                        <li><a href="@Url.Action("Index", "OrderLookup")">Kiểm tra đơn hàng</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Sản phẩm nổi bật</h5>
+                    <ul class="footer-links">
+                        <li><a href="@Url.Action("SanPhamTheoLoai", "Product", new { id = 1 })">Laptop Gaming</a></li>
+                        <li><a href="@Url.Action("SanPhamTheoLoai", "Product", new { id = 2 })">PC Đồ họa</a></li>
+                        <li><a href="@Url.Action("SanPhamTheoLoai", "Product", new { id = 3 })">Màn hình máy tính</a></li>
+                        <li><a href="@Url.Action("SanPhamTheoLoai", "Product", new { id = 4 })">Linh kiện PC</a></li>
+                        <li><a href="@Url.Action("SanPhamTheoLoai", "Product", new { id = 5 })">Gaming Gear</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Kết nối với chúng tôi</h5>
+                    <div class="social-icons mb-4">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                    </div>
+
+                    <h5 class="footer-heading" style="font-size: 14px;">Phương thức thanh toán</h5>
+                    <div class="payment-methods">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="MasterCard">
+                        <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Logo-MoMo-Square.png" alt="Momo">
+                        <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Icon-VNPAY-QR.png" alt="VNPAY">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2331/2331941.png" alt="COD">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-bar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-md-start mb-2 mb-md-0">
+                        &copy; @DateTime.Now.Year <strong>MY SHOP</strong>. Tất cả các quyền được bảo lưu.
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        Thiết kế bởi <span style="color: var(--primary-color); font-weight:bold;">Nhóm 1 - HUIT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @{ Html.RenderAction("_ChatBox", "Chat"); }
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('body').on('click', '.add-to-cart-btn', function (e) {
+                e.preventDefault();
+                var $button = $(this);
+                var url = $button.attr('href');
+                $.post(url, {}, function (response) {
+                    if (response.success) {
+                        alert(response.message);
+                        if ($('#cart-icon-wrapper').length) {
+                            $('#cart-icon-wrapper').load('@Url.Action("CartSummary", "Cart")');
+                        }
+                    } else {
+                        alert(response.message);
+                    }
+                }).fail(function () { alert("Lỗi kết nối."); });
+            });
+
+            $("#searchInput").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/Product/GetSearchSuggestions",
+                        type: "POST",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function (data) { response(data); }
+                    });
+                },
+                minLength: 1,
+                select: function (event, ui) {
+                    $("#searchInput").val(ui.item.value);
+                    $(this).closest("form").submit();
+                }
+            });
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

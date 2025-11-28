@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ĐỒ_ÁN_LTWEB.Models.BANNER>
+@{ ViewBag.Title = "Quản lý Banner"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">DANH SÁCH BANNER</h6>
+        <a href="@Url.Action("Create")" class="btn btn-success btn-sm"><i class="bi bi-plus-lg"></i> Thêm Banner</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Tên Banner</th>
+                    <th>Thứ tự</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@Url.Content("~/Content/Images/" + item.HinhAnh)" style="width: 150px; height: auto; border-radius: 5px;" />
+                        </td>
+                        <td>@item.TenBanner</td>
+                        <td>@item.ThuTu</td>
+                        <td>
+                            @if (item.HienThi == true)
+                            {<span class="badge bg-success">Đang hiện</span> }
+                            else
+                            { <span class="badge bg-secondary">Đang ẩn</span>}
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Edit", new { id=item.MaBanner })" class="btn btn-warning btn-sm">Sửa</a>
+                            <a href="@Url.Action("Delete", new { id=item.MaBanner })" class="btn btn-danger btn-sm">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.DONDATHANG
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <h3 class="text-primary">CHI TIẾT ĐƠN HÀNG #@Model.MaDDH</h3>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    Thông tin giao hàng
+                </div>
+                <div class="card-body">
+                    <p><strong>Người nhận:</strong> @Model.TenNguoiNhan</p>
+                    <p><strong>Địa chỉ:</strong> @Model.DiaChiGiao</p>
+                    <p><strong>Số điện thoại:</strong> @Model.SDT_GiaoHang</p>
+                    <p><strong>Ngày đặt:</strong> @string.Format("{0:dd/MM/yyyy HH:mm}", Model.NgayDat)</p>
+                    <p><strong>Trạng thái:</strong> @Model.TrangThaiDonHang</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 mt-4">
+            <h5>Danh sách sản phẩm mua</h5>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Hình ảnh</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CHITIET_DDH)
+                    {
+                        <tr>
+                            <td>@item.HANGHOA.TENHG</td>
+                            <td>
+                                <img src="@Url.Content("~/Content/Images/" + item.HANGHOA.HINHANH)" width="50" />
+                            </td>
+                            <td>@item.SoLuong</td>
+                            <td>@string.Format("{0:N0}", item.DonGia) đ</td>
+                            <td>@string.Format("{0:N0}", item.SoLuong * item.DonGia) đ</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class="text-right font-weight-bold">TỔNG CỘNG:</td>
+                        <td class="text-danger font-weight-bold">@string.Format("{0:N0}", Model.TongTien) đ</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        @Html.ActionLink("Cập nhật trạng thái", "Edit", new { id = Model.MaDDH }, new { @class = "btn btn-warning" })
+    </div>
+</div>

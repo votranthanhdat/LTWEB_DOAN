@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ĐỒ_ÁN_LTWEB.Models.LOAIHANG>
+
+<ul class="dropdown-menu category-dropdown-menu" aria-labelledby="categoryDropdownLink">
+    @foreach (var item in Model)
+    {
+        <li>
+            <a class="dropdown-item" href="@Url.Action("SanPhamTheoLoai", "Product", new { id = item.MALOAI })">
+
+                @switch (item.TENLOAI)
+                {
+                    case "Bàn phím cơ":<i class="bi bi-keyboard"></i>; break;
+                    case "Card đồ họa": <i class="bi bi-gpu-card"></i>; break;
+                    case "CPU": <i class="bi bi-cpu"></i>; break;
+                    case "Mainboard": <i class="bi bi-motherboard"></i>; break;
+                    case "Màn hình": <i class="bi bi-display"></i>; break;
+                    case "Nguồn máy tính": <i class="bi bi-power"></i>; break;
+                    case "Ổ cứng SSD": <i class="bi bi-hdd-fill"></i>; break;
+                    case "RAM": <i class="bi bi-memory"></i>; break;
+                    case "Tản nhiệt": <i class="bi bi-fan"></i>; break;
+                    case "Vỏ case": <i class="bi bi-pc"></i>; break;
+                    default: <i class="bi bi-grid"></i>; break;
+                }
+
+                <span>@item.TENLOAI</span>
+                <i class="bi bi-chevron-right arrow"></i>
+            </a>
+        </li>
+    }
+</ul>

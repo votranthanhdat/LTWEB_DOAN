@@ -1,0 +1,79 @@
+﻿@model IEnumerable<ĐỒ_ÁN_LTWEB.Models.DONDATHANG>
+
+@{
+    ViewBag.Title = "Quản lý Đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">DANH SÁCH ĐƠN HÀNG</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" id="dataTable" width="100%" cellspacing="0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Mã ĐH</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th style="width: 200px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.MaDDH</td>
+                            <td>
+                                @if (item.KHACHHANG != null)
+                                {
+                                    <span class="fw-bold">@item.KHACHHANG.HOTENKH</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Khách vãng lai</span>
+                                }
+                            </td>
+                            <td>@string.Format("{0:dd/MM/yyyy HH:mm}", item.NgayDat)</td>
+                            <td class="text-danger font-weight-bold">@string.Format("{0:N0}", item.TongTien) đ</td>
+                            <td>
+                                @* --- LOGIC MÀU SẮC TRẠNG THÁI --- *@
+                                @if (item.TrangThaiDonHang == "Hoàn thành")
+                                {
+                                    <span class="badge bg-success">Hoàn thành</span>
+                                }
+                                else if (item.TrangThaiDonHang == "Hủy")
+                                {
+                                    <span class="badge bg-danger">Hủy</span>
+                                }
+                                else if (item.TrangThaiDonHang == "Đang giao")
+                                {
+                                    <span class="badge bg-info text-dark">Đang giao</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">@item.TrangThaiDonHang</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Edit", new { id = item.MaDDH })" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-pencil-square"></i> Cập nhật
+                                </a>
+                                <a href="@Url.Action("Details", new { id = item.MaDDH })" class="btn btn-info btn-sm text-white">
+                                    <i class="bi bi-eye"></i> Chi tiết
+                                </a>
+                                @* --- NÚT XÓA MỚI THÊM --- *@
+                                <a href="@Url.Action("Delete", new { id = item.MaDDH })" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

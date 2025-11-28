@@ -1,0 +1,23 @@
+﻿@*
+    File: Views/Shared/_CartSummary.cshtml
+    Mục đích: Hiển thị icon giỏ hàng và số lượng.
+*@
+
+@{
+    // Lấy số lượng từ ViewBag (được truyền từ CartController/CartSummary)
+    int cartCount = ViewBag.CartCount ?? 0;
+}
+
+<a href="@Url.Action("Index", "Cart")" class="header-icon-item position-relative">
+
+    <i class="bi bi-cart3"></i>
+    <span>Giỏ<br>hàng</span>
+
+    @if (cartCount > 0)
+    {
+        <span class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger" id="cart-count">
+            @cartCount
+            <span class="visually-hidden">sản phẩm trong giỏ</span>
+        </span>
+    }
+</a>

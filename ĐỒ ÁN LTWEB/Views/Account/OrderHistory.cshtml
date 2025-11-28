@@ -1,0 +1,141 @@
+﻿@model IEnumerable<ĐỒ_ÁN_LTWEB.Models.DONDATHANG>
+@{
+    ViewBag.Title = "Lịch sử mua hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container main-page-content" style="margin-top: 30px; margin-bottom: 50px;">
+    <div class="row">
+        <div class="col-12">
+            <h3 class="fw-bold text-uppercase mb-4" style="color: #333; border-left: 5px solid #E53935; padding-left: 15px;">
+                Lịch sử đơn hàng
+            </h3>
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle-fill me-2"></i> @TempData["Message"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center p-5">
+                    <i class="bi bi-bag-x" style="font-size: 40px;"></i>
+                    <p class="mt-3">Bạn chưa mua đơn hàng nào.</p>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Mua sắm ngay</a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive bg-white rounded shadow-sm p-3">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Ngày đặt</th>
+                                <th>Sản phẩm</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th class="text-center" style="min-width: 150px;">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold">#@item.MaDDH</td>
+                                    <td>@item.NgayDat.Value.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        @{
+                                            var firstItem = item.CHITIET_DDH.FirstOrDefault();
+                                            int count = item.CHITIET_DDH.Count;
+                                        }
+                                        @if (firstItem != null)
+                                        {
+                                            <span>@firstItem.HANGHOA.TENHG</span>
+                                            if (count > 1)
+                                            {
+                                                <span class="text-muted small">(và @(count - 1) sản phẩm khác)</span>
+                                            }
+                                        }
+                                    </td>
+                                    <td class="text-danger fw-bold">@item.TongTien.ToString("N0")₫</td>
+                                    <td>
+                                        @if (item.TrangThaiDonHang == "Hoàn thành")
+                                        {
+                                            <span class="badge bg-success">Hoàn thành</span>
+                                        }
+                                        else if (item.TrangThaiDonHang == "Hủy")
+                                        {
+                                            <span class="badge bg-danger">Đã hủy</span>
+                                        }
+                                        else if (item.TrangThaiDonHang == "Đang giao")
+                                        {
+                                            <span class="badge bg-info text-dark">Đang giao</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">@item.TrangThaiDonHang</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex flex-column gap-2 align-items-center">
+
+                                            @* 1. NÚT XÁC NHẬN ĐÃ NHẬN HÀNG (Chỉ hiện khi Đang giao) *@
+                                            @if (item.TrangThaiDonHang == "Đang giao")
+                                            {
+                                                <a href="@Url.Action("ConfirmReceipt", "Account", new { id = item.MaDDH })"
+                                                   class="btn btn-sm btn-success fw-bold w-100"
+                                                   onclick="return confirm('Bạn xác nhận đã nhận được đầy đủ hàng?');">
+                                                    <i class="bi bi-check2-circle"></i> Đã nhận hàng
+                                                </a>
+                                            }
+
+                                            @* 2. NÚT MUA LẠI (Hiện khi Hoàn thành hoặc Hủy) *@
+                                            @if (item.TrangThaiDonHang == "Hoàn thành" || item.TrangThaiDonHang == "Hủy")
+                                            {
+                                                <a href="@Url.Action("Reorder", "Cart", new { orderId = item.MaDDH })"
+                                                   class="btn btn-sm btn-warning text-dark fw-bold w-100">
+                                                    <i class="bi bi-cart-plus"></i> Mua lại
+                                                </a>
+                                            }
+
+                                            <div class="d-flex justify-content-center gap-2 w-100">
+                                                @* 3. Nút Xem chi tiết *@
+                                                <a href="@Url.Action("Index", "OrderLookup", new { searchId = item.MaDDH, searchPhone = item.SDT_GiaoHang })"
+                                                   class="btn btn-sm btn-outline-primary flex-fill" title="Xem chi tiết">
+                                                    Xem
+                                                </a>
+
+                                                @* 4. NÚT HỦY ĐƠN (Chỉ hiện khi Chờ xử lý) *@
+                                                @if (item.TrangThaiDonHang == "Chờ xử lý")
+                                                {
+                                                    <a href="@Url.Action("CancelOrder", "Account", new { id = item.MaDDH })"
+                                                       class="btn btn-sm btn-outline-danger flex-fill"
+                                                       onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng #@item.MaDDH này không?');"
+                                                       title="Hủy đơn hàng">
+                                                        Hủy
+                                                    </a>
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

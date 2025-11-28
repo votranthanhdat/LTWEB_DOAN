@@ -1,0 +1,65 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.HANGHOA
+
+@{
+    ViewBag.Title = "Xóa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <h1 class="h3 mb-0 text-danger">🗑️ Xóa sản phẩm</h1>
+    </div>
+
+    <div class="alert alert-danger shadow-sm" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa sản phẩm này không? Hành động này không thể hoàn tác.
+    </div>
+
+    <div class="card shadow mb-4 border-danger">
+        <div class="card-header py-3 bg-danger text-white">
+            <h6 class="m-0 font-weight-bold">Thông tin sản phẩm cần xóa</h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <img src="@Url.Content("~/Content/Images/" + Model.HINHANH)"
+                         class="img-thumbnail"
+                         style="max-height: 200px;"
+                         alt="@Model.TENHG" />
+                </div>
+                <div class="col-md-9">
+                    <dl class="row fs-6">
+                        <dt class="col-sm-3">Tên sản phẩm:</dt>
+                        <dd class="col-sm-9 fw-bold">@Model.TENHG</dd>
+
+                        <dt class="col-sm-3">Loại hàng:</dt>
+                        <dd class="col-sm-9">@Model.LOAIHANG.TENLOAI</dd>
+
+                        <dt class="col-sm-3">Nhà sản xuất:</dt>
+                        <dd class="col-sm-9">@Model.NHASANXUAT.TENNSX</dd>
+
+                        <dt class="col-sm-3">Giá bán:</dt>
+                        <dd class="col-sm-9 text-danger fw-bold">@string.Format("{0:0,0}", Model.GIABAN) VNĐ</dd>
+
+                        <dt class="col-sm-3">Tồn kho:</dt>
+                        <dd class="col-sm-9">@Model.SOLUONGTON @Model.DVT</dd>
+                    </dl>
+
+                    <div class="mt-4 border-top pt-3">
+                        @using (Html.BeginForm())
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="bi bi-trash-fill"></i> Xác nhận Xóa
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg ms-2">
+                                <i class="bi bi-x-circle"></i> Hủy bỏ
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

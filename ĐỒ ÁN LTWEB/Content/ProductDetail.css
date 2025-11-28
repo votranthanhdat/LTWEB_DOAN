@@ -1,0 +1,280 @@
+﻿/* === CÀI ĐẶT CHUNG CHO TRANG CHI TIẾT === */
+.bg-white {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.main-page-content {
+    background-color: transparent; /* Trang chi tiết không cần nền xám */
+}
+
+.product-detail-wrapper {
+    margin-bottom: 20px;
+}
+
+/* === CỘT 1: THƯ VIỆN ẢNH (IMAGE GALLERY) === */
+.product-gallery-main .gallery-main-item {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 450px; /* Cố định chiều cao */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-gallery-main img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Ảnh con (Thumbnails) */
+.product-gallery-nav {
+    margin-top: 10px;
+}
+
+    .product-gallery-nav .gallery-nav-item {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin: 0 5px;
+        height: 70px;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .product-gallery-nav img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    /* CSS cho thumbnail đang active (Slick tự thêm) */
+    .product-gallery-nav .slick-current .gallery-nav-item {
+        border-color: #E53935; /* Màu đỏ chủ đạo */
+        border-width: 2px;
+    }
+    /* Tùy chỉnh mũi tên của Slider ảnh con (nếu có) */
+    .product-gallery-nav .slick-prev,
+    .product-gallery-nav .slick-next {
+        width: 20px;
+        height: 20px;
+    }
+
+
+/* === CỘT 2: THÔNG TIN SẢN PHẨM === */
+.product-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.price-box {
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .price-box .price-new {
+        font-size: 28px;
+        font-weight: 900;
+        color: #E53935;
+    }
+
+    .price-box .price-old {
+        font-size: 18px;
+        color: #888;
+        text-decoration: line-through;
+    }
+
+    .price-box .price-discount {
+        background-color: #E53935;
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 5px;
+    }
+
+/* Box quà tặng */
+.promo-box {
+    border: 2px dashed #E53935;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.promo-header {
+    background-color: #fff5f5; /* Nền hồng nhạt */
+    padding: 10px 15px;
+    font-weight: 700;
+    color: #E53935;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+    .promo-header i {
+        margin-right: 5px;
+    }
+
+.promo-list {
+    list-style: none;
+    padding: 15px;
+    margin-bottom: 0;
+}
+
+    .promo-list li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+        .promo-list li i {
+            color: #4CAF50; /* Màu xanh lá */
+        }
+
+/* Nút Mua & Tư vấn */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+    .action-buttons a {
+        display: block;
+        text-decoration: none;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        transition: opacity 0.3s;
+    }
+
+        .action-buttons a:hover {
+            opacity: 0.9;
+        }
+
+    .action-buttons span {
+        display: block;
+        font-size: 13px;
+    }
+
+.btn-buy-now {
+    background-color: #E53935;
+    color: white;
+}
+
+.btn-consult {
+    background-color: #007bff; /* Màu xanh dương */
+    color: white;
+}
+
+.policy-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+    .policy-list li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+        .policy-list li i {
+            color: #4CAF50; /* Màu xanh lá */
+        }
+
+.installment-info {
+    background-color: #f7f7f7;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* === PHẦN ĐÁNH GIÁ (REVIEW) === */
+.product-review-wrapper {
+    margin-top: 20px;
+}
+
+.review-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.review-list-box, .review-form-box {
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #fff; /* Đảm bảo nền trắng */
+}
+
+.review-item {
+    border-bottom: 1px solid #f4f4f4;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+    .review-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.review-user {
+    font-size: 16px;
+}
+
+.review-date {
+    font-size: 13px;
+    color: #888;
+}
+
+.review-rating i {
+    font-size: 14px;
+}
+
+.review-comment {
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+/* CSS cho chọn sao (Rất quan trọng) */
+.star-rating-input {
+    display: flex;
+    flex-direction: row-reverse; /* Đảo ngược để hover hoạt động đúng */
+    justify-content: flex-end;
+}
+
+    .star-rating-input input {
+        display: none;
+    }
+    /* Ẩn nút radio */
+    .star-rating-input label {
+        font-size: 24px;
+        color: #ddd; /* Màu sao mặc định */
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+        /* Khi input được check (chọn) hoặc khi hover */
+        .star-rating-input input:checked ~ label,
+        .star-rating-input label:hover,
+        .star-rating-input label:hover ~ label {
+            color: #ffc107; /* Màu vàng */
+        }

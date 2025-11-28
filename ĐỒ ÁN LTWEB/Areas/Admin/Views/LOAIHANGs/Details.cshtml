@@ -1,0 +1,40 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.LOAIHANG
+
+@{
+    ViewBag.Title = "Chi tiết Loại hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; /* Quan trọng: Dòng này giúp hiện Menu Admin */
+}
+
+<div class="container-fluid">
+    <div class="mb-3">
+        <a href="@Url.Action("Index")" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <div class="card shadow mb-4" style="max-width: 600px;">
+        <div class="card-header py-3 bg-info text-white">
+            <h6 class="m-0 font-weight-bold text-uppercase">Thông tin chi tiết</h6>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th style="width: 30%; background-color: #f8f9fa;">Mã loại hàng</th>
+                        <td class="font-weight-bold">@Model.MALOAI</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f8f9fa;">Tên loại hàng</th>
+                        <td class="text-primary font-weight-bold">@Model.TENLOAI</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-4 text-end">
+                <a href="@Url.Action("Edit", new { id = Model.MALOAI })" class="btn btn-warning">
+                    <i class="bi bi-pencil-square"></i> Chỉnh sửa
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

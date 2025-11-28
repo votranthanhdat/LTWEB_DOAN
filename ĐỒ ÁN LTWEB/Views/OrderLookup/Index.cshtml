@@ -1,0 +1,240 @@
+﻿@model ĐỒ_ÁN_LTWEB.Models.DONDATHANG
+@{
+    ViewBag.Title = "Tra cứu đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        .lookup-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-control-lg {
+            font-size: 15px;
+        }
+
+        /* CSS Timeline */
+        .track-line {
+            height: 4px;
+            background-color: #ddd;
+            width: 100%;
+            position: relative;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            position: absolute;
+            top: -15px;
+            text-align: center;
+            width: 100px;
+            margin-left: -50px;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #ddd;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        .step-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+        }
+
+        .step.active .step-icon {
+            background-color: #4CAF50;
+        }
+
+        .step.active .step-text {
+            color: #4CAF50;
+        }
+
+        /* Thêm màu cho trạng thái Hủy */
+        .step.cancel .step-icon {
+            background-color: #E53935;
+        }
+
+        .step.cancel .step-text {
+            color: #E53935;
+        }
+
+        .step-1 {
+            left: 15%;
+        }
+
+        .step-2 {
+            left: 50%;
+        }
+
+        .step-3 {
+            left: 85%;
+        }
+
+        .order-detail-box {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+}
+
+<div class="container main-page-content" style="margin-top: 40px; margin-bottom: 40px;">
+
+    <div class="lookup-box text-center">
+        <h3 class="fw-bold mb-4 text-uppercase" style="color: #E53935;">
+            <i class="bi bi-search"></i> Tra cứu đơn hàng
+        </h3>
+
+        @using (Html.BeginForm("Index", "OrderLookup", FormMethod.Get))
+        {
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Mã đơn hàng:</label>
+                <input type="number" name="searchId" class="form-control form-control-lg" placeholder="VD: 1024" required value="@Request.QueryString["searchId"]">
+            </div>
+            <div class="mb-4 text-start">
+                <label class="form-label fw-bold">Số điện thoại đặt hàng:</label>
+                <input type="text" name="searchPhone" class="form-control form-control-lg" placeholder="VD: 0912345678" required value="@Request.QueryString["searchPhone"]">
+            </div>
+
+            if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            <button type="submit" class="btn btn-danger w-100 py-2 fw-bold" style="background-color: #E53935;">TRA CỨU NGAY</button>
+        }
+    </div>
+
+    @if (Model != null)
+    {
+        <div class="order-detail-box">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                <h5 class="m-0">Đơn hàng: <strong>#@Model.MaDDH</strong></h5>
+
+                @if (Model.TrangThaiDonHang == "Hủy")
+                {
+                    <span class="badge bg-danger fs-6">@Model.TrangThaiDonHang</span>
+                }
+                else if (Model.TrangThaiDonHang == "Hoàn thành")
+                {
+                    <span class="badge bg-success fs-6">@Model.TrangThaiDonHang</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark fs-6">@Model.TrangThaiDonHang</span>
+                }
+            </div>
+
+            <div class="position-relative mb-5" style="height: 60px;">
+                <div class="track-line"></div>
+
+                <div class="step step-1 active">
+                    <div class="step-icon"><i class="bi bi-clipboard-check"></i></div>
+                    <div class="step-text">Đặt hàng<br>thành công</div>
+                </div>
+
+                @{
+                    bool isShipping = Model.TrangThaiDonHang == "Đang giao" || Model.TrangThaiDonHang == "Hoàn thành";
+                    string activeClass2 = isShipping ? "active" : "";
+                    // Nếu bị hủy thì không hiện active bước này
+                    if (Model.TrangThaiDonHang == "Hủy") { activeClass2 = ""; }
+                }
+                <div class="step step-2 @activeClass2">
+                    <div class="step-icon"><i class="bi bi-truck"></i></div>
+                    <div class="step-text">Đang giao<br>vận chuyển</div>
+                </div>
+
+                @{
+                    bool isDone = Model.TrangThaiDonHang == "Hoàn thành";
+                    string activeClass3 = isDone ? "active" : "";
+                    // Xử lý trạng thái Hủy
+                    if (Model.TrangThaiDonHang == "Hủy")
+                    {
+                        activeClass3 = "cancel"; // Class màu đỏ
+                    }
+                }
+                <div class="step step-3 @activeClass3">
+                    <div class="step-icon">
+                        @if (Model.TrangThaiDonHang == "Hủy")
+                        {<i class="bi bi-x-lg"></i> }
+                        else
+                        { <i class="bi bi-box-seam"></i>}
+                    </div>
+                    <div class="step-text">
+                        @if (Model.TrangThaiDonHang == "Hủy")
+                        {<span>Đơn hàng<br>đã hủy</span> }
+                        else
+                        { <span>Giao hàng<br>thành công</span>}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h6>Thông tin người nhận</h6>
+                    <p class="text-muted mb-1">Họ tên: <strong>@Model.TenNguoiNhan</strong></p>
+                    <p class="text-muted mb-1">SĐT: @Model.SDT_GiaoHang</p>
+                    <p class="text-muted mb-1">Địa chỉ: @Model.DiaChiGiao</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h6>Tổng tiền thanh toán</h6>
+                    <h4 class="text-danger fw-bold">@Model.TongTien.ToString("N0")₫</h4>
+                    <small class="text-muted">Ngày đặt: @(Model.NgayDat.HasValue ? Model.NgayDat.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</small>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th class="text-center">Số lượng</th>
+                            <th class="text-end">Đơn giá</th>
+                            <th class="text-end">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.CHITIET_DDH)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        @if (item.HANGHOA != null)
+                                        {
+                                            <img src="@Url.Content("~/Content/Images/" + item.HANGHOA.HINHANH)" width="50" class="me-2 border rounded" />
+                                            <div>@item.HANGHOA.TENHG</div>
+                                        }
+                                        else
+                                        {
+                                            <span>Sản phẩm không tồn tại</span>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="text-center">@item.SoLuong</td>
+                                <td class="text-end">@item.DonGia.ToString("N0")₫</td>
+                                <td class="text-end fw-bold">@((item.DonGia * item.SoLuong).ToString("N0"))₫</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

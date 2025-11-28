@@ -1,0 +1,180 @@
+﻿<style>
+    /* Nút mở chat tròn tròn */
+    .chat-launcher {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background: #d70018;
+        border-radius: 50%;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        z-index: 9999;
+        font-size: 28px;
+        transition: 0.3s;
+    }
+
+        .chat-launcher:hover {
+            transform: scale(1.1);
+        }
+
+    /* Khung chat chính */
+    .chat-window {
+        display: none; /* Mặc định ẩn */
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        width: 350px;
+        height: 450px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        z-index: 9999;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #eee;
+    }
+
+    /* Header Chat */
+    .chat-header {
+        background: #d70018;
+        color: white;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+    }
+
+    /* Vùng nội dung chat */
+    .chat-body {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: #f9f9f9;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Tin nhắn */
+    .message {
+        max-width: 80%;
+        padding: 8px 12px;
+        border-radius: 15px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .msg-bot {
+        align-self: flex-start;
+        background: #e4e6eb;
+        color: #000;
+        border-bottom-left-radius: 2px;
+    }
+
+    .msg-user {
+        align-self: flex-end;
+        background: #d70018;
+        color: white;
+        border-bottom-right-radius: 2px;
+    }
+
+    /* Footer nhập liệu */
+    .chat-footer {
+        padding: 10px;
+        border-top: 1px solid #eee;
+        display: flex;
+        background: #fff;
+    }
+
+        .chat-footer input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 15px;
+            outline: none;
+        }
+
+        .chat-footer button {
+            background: none;
+            border: none;
+            color: #d70018;
+            font-size: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+</style>
+
+<div class="chat-launcher" onclick="toggleChat()">
+    <i class="bi bi-chat-dots-fill"></i>
+</div>
+
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-robot me-2" style="font-size:20px;"></i> CSKH Tự động
+        </div>
+        <i class="bi bi-x-lg" style="cursor:pointer;" onclick="toggleChat()"></i>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="message msg-bot">
+            Chào bạn! Mình là trợ lý ảo của MY SHOP. Mình có thể giúp gì cho bạn?
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="handleEnter(event)">
+        <button onclick="sendMessage()"><i class="bi bi-send-fill"></i></button>
+    </div>
+</div>
+
+<script>
+    function toggleChat() {
+        var chat = document.getElementById('chatWindow');
+        if (chat.style.display === 'flex') {
+            chat.style.display = 'none';
+        } else {
+            chat.style.display = 'flex';
+            document.getElementById('chatInput').focus();
+        }
+    }
+
+    function handleEnter(e) {
+        if (e.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+        var input = document.getElementById('chatInput');
+        var msg = input.value.trim();
+        if (!msg) return;
+
+        // 1. Hiện tin nhắn của khách lên màn hình ngay
+        var chatBody = document.getElementById('chatBody');
+        chatBody.innerHTML += `<div class="message msg-user">${msg}</div>`;
+        input.value = '';
+        chatBody.scrollTop = chatBody.scrollHeight; // Tự cuộn xuống dưới
+
+        // 2. Gửi về Server để Bot trả lời
+        $.ajax({
+            url: '/Chat/SendMessage',
+            type: 'POST',
+            data: { message: msg },
+            success: function (res) {
+                if (res.success) {
+                    // Hiện tin nhắn của Bot
+                    setTimeout(function() {
+                        chatBody.innerHTML += `<div class="message msg-bot">${res.reply}</div>`;
+                        chatBody.scrollTop = chatBody.scrollHeight;
+                    }, 500); // Tạo độ trễ giả 0.5s cho giống thật
+                }
+            }
+        });
+    }
+</script>
